@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#070d22">
+  <title>愿望互换局 · 跨年夜</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='none' stroke='%23f7c873' stroke-width='6'/><text x='50' y='66' font-size='48' text-anchor='middle' fill='%23f7c873'>愿</text></svg>">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="stamp">愿</div>
+        <div class="titles">
+          <h1>愿望互换局</h1>
+          <p>跨年夜 · 朋友局</p>
+        </div>
+      </div>
+      <div class="countdown" id="countdown"></div>
+    </header>
+
+    <section class="hero">
+      <div class="big-stamp"><b>愿</b><span>WISH SWAP</span></div>
+      <h1>愿望互换局</h1>
+      <p class="slogan">写下你的愿望，替一个陌生人实现，零点互亮结搭子</p>
+      <span class="midnight">2027 · 零点揭晓</span>
+    </section>
+
+    <section class="steps">
+      <div class="step"><span class="n">1</span><div class="t"><b>写下跨年愿望</b><span>一句话，20 字内，匿名入池</span></div></div>
+      <div class="step"><span class="n">2</span><div class="t"><b>满员随机互换</b><span>你替陌生人完成愿望，你的愿望也有人来做</span></div></div>
+      <div class="step"><span class="n">3</span><div class="t"><b>零点互亮结搭子</b><span>看见彼此身份，互点满意，解锁灵魂搭子</span></div></div>
+    </section>
+
+    <section class="card">
+      <h2>加入一个局</h2>
+      <p class="sub">输入朋友发你的 6 位局号</p>
+      <div class="field">
+        <input id="code" class="code-input" maxlength="6" placeholder="ABC123" autocomplete="off">
+        <div class="error-tip" id="join-err"></div>
+      </div>
+      <button class="btn primary" id="join-btn">进入愿望局</button>
+    </section>
+
+    <section class="card" style="background:transparent; box-shadow:none; border:1px solid var(--line);">
+      <h2 style="color:var(--gold-pale);">发起新的一局</h2>
+      <p class="sub" style="color:var(--muted);">当房主，拉朋友们进来，满员自动开池</p>
+      <button class="btn ghost" id="create-btn">创建愿望局</button>
+    </section>
+
+    <footer class="footer-note">匿名许愿 · 随机互换 · 零点互亮</footer>
+  </div>
+
+  <script src="js/common.js"></script>
+  <script>
+    startCountdown(document.getElementById('countdown'));
+    document.getElementById('create-btn').addEventListener('click', () => location.href = 'create.html');
+    const codeInput = document.getElementById('code');
+    const errEl = document.getElementById('join-err');
+    document.getElementById('join-btn').addEventListener('click', () => {
+      const code = codeInput.value.trim().toUpperCase();
+      if (!/^[A-Z0-9]{6}$/.test(code)) {
+        errEl.textContent = '局号是 6 位字母或数字';
+        return;
+      }
+      location.href = 'room.html?code=' + code;
+    });
+    codeInput.addEventListener('input', () => { errEl.textContent = ''; });
+    codeInput.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('join-btn').click();
+    });
+  </script>
+</body>
+</html>

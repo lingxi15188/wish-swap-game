@@ -1,0 +1,17 @@
+{
+  "name": "wish-swap-game",
+  "version": "1.0.0",
+  "private": true,
+  "description": "愿望互换局 - 跨年夜朋友局：写下愿望随机互换，替陌生人完成，零点互亮结搭子",
+  "engines": {
+    "node": ">=22.5.0"
+  },
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "pg": "^8.13.1"
+  }
+}
